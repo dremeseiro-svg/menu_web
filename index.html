@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO BULD - Daniel Remeseiro | Sociedad Errante</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital@0;1&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #1a1a1a;
+            --gray-archive: #f4f4f4;
+            --gray-border: #333333;
+            --accent-soft: #555555;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100vh; width: 100vw;
+            overflow: hidden;
+            font-family: 'Lato', sans-serif;
+            display: flex;
+            background-color: #e8e8e8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- BARRA LATERAL ESTILO EXPEDIENTE (SIN NUMERACIÓN) --- */
+        .sidebar {
+            width: 300px; height: 100vh;
+            background-color: #fff;
+            border-right: 2px solid var(--gray-border);
+            display: flex; flex-direction: column;
+            z-index: 100; flex-shrink: 0;
+            padding-bottom: 50px; 
+        }
+
+        .sidebar-header { padding: 40px 25px 20px 25px; background-color: #fff; }
+        .sidebar-header h1 {
+            font-family: 'Special Elite', cursive;
+            font-size: 22px; letter-spacing: 2px; margin: 0;
+            color: var(--text-primary);
+        }
+
+        .author-name-sidebar {
+            font-size: 11px; margin-top: 8px;
+            text-transform: uppercase; color: var(--accent-soft);
+            letter-spacing: 3px; font-family: 'Courier Prime', monospace;
+        }
+
+        .nav-group { 
+            padding: 0; 
+            overflow-y: auto; 
+            flex-grow: 1; 
+            scrollbar-width: none; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        .nav-group::-webkit-scrollbar { display: none; }
+
+        .group-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 11px; background-color: var(--text-primary);
+            color: #fff; padding: 10px 25px;
+            text-transform: uppercase; letter-spacing: 2px; margin-top: 20px;
+        }
+
+        .sidebar a {
+            padding: 12px 25px; text-decoration: none;
+            font-size: 10.5px; color: var(--text-primary);
+            display: block; border-bottom: 1px solid #eee;
+            transition: all 0.3s ease; text-transform: uppercase;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .sidebar a:hover { background-color: var(--gray-archive); padding-left: 35px; }
+
+        .group-localization { margin-top: auto; padding-top: 30px; }
+
+        /* --- VISOR Y SISTEMA DE CARGA --- */
+        .main-viewer { flex-grow: 1; height: 100vh; background-color: #fff; position: relative; overflow-y: auto; }
+        #loader { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 50; }
+        .buld-line { width: 120px; height: 1px; background: #000; margin: 15px auto; position: relative; overflow: hidden; }
+        .buld-line::after { content: ''; position: absolute; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, #888, transparent); animation: scan 1.5s infinite; }
+        @keyframes scan { 100% { left: 100%; } }
+        iframe { width: 100%; height: 100%; border: none; display: none; }
+
+        /* --- PORTADA --- */
+        .portada-intro { width: 100%; max-width: 800px; margin: 0 auto; padding: 60px 50px; box-sizing: border-box; background-color: #fff; display: flex; flex-direction: column; }
+        .portada-header { margin-bottom: 40px; text-align: center; }
+        .portada-header h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin: 0; font-weight: 400; letter-spacing: 2px; }
+        .img-box-portada { width: 100%; margin: 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .img-box-portada img { width: 100%; height: auto; display: block; }
+        .narrative-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.25rem; line-height: 1.8; color: #222; text-align: justify; border-left: 3px solid var(--accent-soft); padding-left: 30px; margin: 40px 0; }
+        .texto-buld-playfair { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #333; line-height: 1.7; text-align: justify; }
+        .copyright-footer { margin-top: 80px; font-size: 0.65rem; color: #999; letter-spacing: 2px; text-transform: uppercase; text-align: center; border-top: 1px solid #eee; padding-top: 40px; font-family: 'Lato', sans-serif; }
+        .copyright-footer a { color: #000; text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>PROYECTO BULD</h1>
+            <div class="author-name-sidebar">DANIEL REMESEIRO</div>
+        </div>
+        
+        <div class="nav-group">
+            <div class="group-title">INICIO</div>
+            <a href="javascript:void(0)" onclick="window.location.reload()">MANIFIESTO</a>
+
+            <div class="group-title">SOCIEDAD ERRANTE</div>
+            <a href="https://dremeseiro-svg.github.io/banalidad_2/" target="visor_contenido">LA BANALIDAD II</a>
+            <a href="https://dremeseiro-svg.github.io/TRIGRAMA_VIIIA/" target="visor_contenido">GEOMETRÍAS ABISMO</a>
+            <a href="https://dremeseiro-svg.github.io/COCITO-EL-INFIERNO-HELADO/" target="visor_contenido">COCITO EL INFIERNO</a>
+            <a href="https://dremeseiro-svg.github.io/GUY_DEBORD/" target="visor_contenido">SOCIEDAD ERRANTE</a>
+            
+            <div class="group-title">TRIGRAMAS</div>
+            <a href="https://dremeseiro-svg.github.io/TRIGRAMA-I-DORMIR/" target="visor_contenido">TRIGRAMA I DORMIR</a>
+            <a href="https://dremeseiro-svg.github.io/trigrama_ojo/" target="visor_contenido">TRIGRAMA III OJO</a>
+            <a href="https://dremeseiro-svg.github.io/TRIGRAMA-VII-UMBRAL/" target="visor_contenido">TRIGRAMA VII EL UMBRAL</a>
+            <a href="https://dremeseiro-svg.github.io/TRIGRAMAS-XI-SUENO/" target="visor_contenido">TRIGRAMA XI SUEÑO</a>
+            <a href="https://dremeseiro-svg.github.io/TRIGRAMA-XII-CRONOGRAFIAS-SUENO/" target="visor_contenido">TRIGRAMA XII CRONOGRAFÍAS</a>
+            
+            <div class="group-localization">
+                <div class="group-title">LOCALIZACIÓN</div>
+                <a href="contacto.html" target="visor_contenido">ARCHIVO DE CONTACTO</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-viewer">
+        <div id="loader">
+            <div class="buld-line"></div>
+            <div style="font-family: 'Courier Prime'; font-size: 10px; letter-spacing: 3px; color: #555;">PROCESANDO EXPEDIENTE...</div>
+        </div>
+
+        <div id="intro-section" class="portada-intro">
+            <header class="portada-header">
+                <span class="tag">Presentación</span>
+                <h2>Geometrías del Abismo</h2>
+                <div class="author-name-sidebar" style="color:#000; margin-top:5px;">Proyecto BULD / Sociedad Errante</div>
+            </header>
+
+            <div class="img-box-portada">
+                <img src="portada1.jpg" alt="Daniel Remeseiro - BULD">
+            </div>
+
+            <div class="narrative-text">
+                "La imagen no es lo que se ve, sino lo que queda tras el barrido de la realidad."
+            </div>
+
+            <div class="texto-buld-playfair">
+                <p><strong>BULD</strong> no es solo una técnica; es una declaración de cada imagen, un rastro, cuando la forma colapsa y solo queda la emoción pura del movimiento.</p>
+            </div>
+
+            <footer class="copyright-footer">
+                | © Daniel Remeseiro | Febrero 2026<br>
+                <div style="margin-top:15px;">
+                    <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+                    <a href="http://www.danielremeseiro.es/" target="_blank">www.danielremeseiro.es</a>
+                </div>
+            </footer>
+        </div>
+
+        <iframe name="visor_contenido" id="mainIframe"></iframe>
+    </main>
+
+    <script>
+        const links = document.querySelectorAll('.sidebar a');
+        const intro = document.getElementById('intro-section');
+        const iframe = document.getElementById('mainIframe');
+        const loader = document.getElementById('loader');
+
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                if(this.getAttribute('target') === 'visor_contenido') {
+                    intro.style.display = 'none';
+                    iframe.style.display = 'none';
+                    loader.style.display = 'block';
+
+                    iframe.onload = function() {
+                        loader.style.display = 'none';
+                        iframe.style.display = 'block';
+                    };
+                }
+            });
+        });
+    </script>
+</body>
+</html>
